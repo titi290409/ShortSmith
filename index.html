@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ShortSmith</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    padding: 50px;
+    color: #333;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #fff;
+    text-shadow: 2px 2px #ff6f91;
+}
+
+input, button {
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 30px;
+    margin: 10px;
+    border: none;
+    outline: none;
+}
+
+input {
+    width: 250px;
+}
+
+button {
+    background-color: #fff;
+    color: #ff6f91;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #ff6f91;
+    color: #fff;
+}
+
+#hook {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>Bienvenue sur ShortSmith !</h1>
+
+<input type="text" id="motCle" placeholder="Entrez un mot-clé">
+<br>
+<button onclick="genererHook()">Générer un hook</button>
+<button onclick="copierHook()">Copier le hook</button>
+<p id="hook"></p>
+
+<script>
+const hooks = [
+    "Ton FPS ruine tes kills ?",
+    "3 astuces que les pros cachent",
+    "Cette manette te rend plus nul",
+    "Découvre comment booster ton score",
+    "Le secret pour dominer sur Fortnite",
+    "Personne ne te dira ça sur Call of Duty",
+    "Ce petit truc change tout dans ton gameplay"
+];
+
+function genererHook() {
+    const mot = document.getElementById("motCle").value.trim();
+    let random = hooks[Math.floor(Math.random() * hooks.length)];
+    if(mot) random = `${mot} : ${random}`;
+    document.getElementById("hook").innerText = random;
+}
+
+function copierHook() {
+    const texte = document.getElementById("hook").innerText;
+    if(texte) {
+        navigator.clipboard.writeText(texte).then(() => {
+            alert("Hook copié !");
+        });
+    }
+}
+</script>
+</body>
+</html>
